@@ -2,10 +2,9 @@
 import dotenv from 'dotenv';
 import { Pool } from 'pg';
 
-// Läs in .env-filen
 dotenv.config();
 
-// Skapa en connection pool till PostgreSQL
+// Create a connection pool to PostgreSQL
 export const pool = new Pool({
   host: process.env.DATABASE_HOST,
   port: Number.parseInt(process.env.DATABASE_PORT),
@@ -14,7 +13,7 @@ export const pool = new Pool({
   password: process.env.DATABASE_PASSWORD,
 });
 
-// Funktion som skapar tabellen "products" om den inte finns
+// Ensure products table exists
 export async function setupDatabase() {
   const createProductsTable = `
     CREATE TABLE IF NOT EXISTS products (
@@ -29,9 +28,9 @@ export async function setupDatabase() {
   const client = await pool.connect();
   try {
     await client.query(createProductsTable);
-    console.log(' Tabell "products" är redo');
+    console.log('✅ Table "products" is ready');
   } catch (err) {
-    console.error(' Fel när tabellen skulle skapas:', err);
+    console.error('❌ Error while creating products table:', err);
     throw err;
   } finally {
     client.release();
